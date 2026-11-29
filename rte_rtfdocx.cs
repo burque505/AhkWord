@@ -33,6 +33,15 @@ public static class RtfDocx {
 		return output;
 	}
 
+	/// The .docx written from rtf, as bytes (dAHKxodus opens .rtf files with this: no file is written).
+	public static byte[] ToBytes(string rtf) {
+		var root = Parse(rtf);
+		using var stream = new MemoryStream();
+		using (var package = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
+			new Writer(package).Run(root);
+		return stream.ToArray();
+	}
+
 	// ================================================================ the RTF as a tree of groups
 
 	abstract class Item { }
