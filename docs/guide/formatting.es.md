@@ -27,6 +27,10 @@ Un clic en Copiar formato lo aplica una vez. **Haga doble clic** en él para seg
 
 **Inicio > Párrafo** tiene los botones de alineación e **Interlineado**: de 1,0 a 3,0 líneas, el espacio antes y después del párrafo, y *Opciones de interlineado* para "mínimo" o "exacto" de tantos puntos.
 
+## Marcas de formato { #formatting-marks }
+
+**Inicio > Párrafo > Mostrar todo ¶** (++ctrl+"Mayús"+8++, como en Word) muestra las marcas que muestra Word: ¶ al final de cada párrafo, un punto elevado por cada espacio (un pequeño círculo por un espacio de no separación), una flecha por cada tabulación, ↵ por cada salto de línea (++"Mayús"+"Entrar"++) y ¤ al final de cada celda y fila de tabla. Solo se muestran: nunca se imprimen, exportan ni guardan. Haga clic de nuevo para ocultarlas. AhkWord recuerda la opción.
+
 ## El cuadro de diálogo Párrafo { #the-paragraph-dialog }
 
 El botón **Configuración de párrafo** de Inicio > Párrafo abre un cuadro de diálogo Párrafo como el de Word:

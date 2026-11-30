@@ -27,6 +27,10 @@ One click on Format Painter paints once. **Double-click** it to keep painting, o
 
 **Home > Paragraph** has the alignment buttons and **Line Spacing**: 1.0 to 3.0 lines, space before and after the paragraph, and *Line Spacing Options* for "at least" or "exactly" so many points.
 
+## Formatting marks
+
+**Home > Paragraph > Show/Hide ¶** (++ctrl+shift+8++, as in Word) shows the marks Word shows: ¶ at the end of each paragraph, a raised dot for each space (a small ring for a no-break space), an arrow for each tab, ↵ for each line break (++shift+enter++), and ¤ at the end of each table cell and row. They are only shown: they are never printed, exported or saved. Click again to hide them. AhkWord remembers the setting.
+
 ## The Paragraph dialog
 
 The **Paragraph settings** button in Home > Paragraph opens a Paragraph dialog like Word's:

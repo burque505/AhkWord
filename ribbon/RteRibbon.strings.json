@@ -544,6 +544,13 @@
     "TooltipDescription": "Alignment, indents, spacing, line spacing, line and page breaks (keep with next, keep lines together, widow and orphan control, page break before), and tabs, for the selected paragraphs.",
     "Keytip": "PG"
   },
+  "cmdShowMarks": {
+    "Id": 435,
+    "LabelTitle": "Show/Hide ¶",
+    "TooltipTitle": "Show/Hide ¶ (Ctrl+Shift+8)",
+    "TooltipDescription": "Show paragraph marks and other formatting marks: spaces, tabs, line breaks, the ends of table cells. They are shown only: they are never printed or saved.",
+    "Keytip": "8"
+  },
   "cmdSpaceBefore": {
     "Id": 368,
     "LabelTitle": "Add Space &Before Paragraph",

@@ -1010,11 +1010,21 @@ public static class OfficeConverters {
 	}
 
 	// The PowerTools draw images with SkiaSharp, whose native libSkiaSharp.dll is in the NuGet cache, where Windows
-	// doesn't look for it; once it is loaded, SkiaSharp finds it by name.
+	// doesn't look for it; once it is loaded, SkiaSharp finds it by name. (iteration 97) Before anything else uses
+	// SkiaSharp: its first use without it (the Docxodus warm-up's, on its own thread) had the host load another build
+	// of the library (BadImageFormatException), and SkiaSharp stays broken for the session after a failed first load, so
+	// every .docx the built-in reader read afterwards went to Word instead (without its styles, tables of contents ...).
+	static readonly object skiaLock = new();
 	static bool skiaLoaded;
-	static void LoadSkia() {
-		if (skiaLoaded) return;
-		skiaLoaded = true;
+	internal static void LoadSkia() {
+		lock (skiaLock) {
+			if (skiaLoaded) return;
+			skiaLoaded = true;
+			LoadSkiaLibrary();
+		}
+	}
+
+	static void LoadSkiaLibrary() {
 		string root = Environment.GetEnvironmentVariable("NUGET_PACKAGES") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".nuget", "packages");
 		// (iteration 54) or, first, where the program carries its packages, in NuGet's layout: the folder SkiaSharp.dll is
 		// in is <packages>\skiasharp\<version>\lib\<framework>

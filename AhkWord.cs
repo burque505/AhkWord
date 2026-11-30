@@ -367,7 +367,7 @@
 //     File > Start Page: a blank document, the templates, the recent documents and the macros. Esc goes to the blank
 //     document. Scripts: Rte.StartPage := 1.
 //   - The macros gallery is on the Home tab too, and in the Quick Access Toolbar's list.
-//   - More macros in rte_macros: Clean up pasted text, My signature, Collect from anywhere (a hotkey in any
+//   - More macros in rte_macros: Clean up pasted text, Join Selected Lines (iteration 97), My signature, Collect from anywhere (a hotkey in any
 //     program), PDF on save, and Folder to PDF.
 // Iteration 29 added to iteration 28:
 //   - Autosave and recovery (rte_recovery.cs): while the document has unsaved changes, a recovery copy of it (RTF, with
@@ -656,7 +656,7 @@ enum RibbonCommand : uint
 	ZoomOut = 306, Zoom100 = 307, ViewRich = 330, ViewMarkdown = 331, ViewHtml = 332, SideBySide = 333,
 	SourceWordWrap = 334, SourceLineNumbers = 335, Macros = 310, RecordMacro = 311, MacroHotkeys = 312, RunScript = 313, EventHooks = 317, CommandPalette = 318, Extensions = 395, SectionBreak = 396, Columns = 398, ContinuousBreak = 399, Theme = 401, FormatPainter = 402, Ruler = 403, Language = 405, FontName = 410, FontSize = 411, FontBold = 412, FontItalic = 413, FontUnderline = 414, FontStrike = 415, FontSub = 416, FontSuper = 417, FontGrow = 418, FontShrink = 419, FontColor = 420, FontHighlight = 421,
 	MacrosFolder = 314, AutomationApi = 315, About = 316, InsertAbove = 320, InsertBelow = 321, InsertLeft = 322,
-	InsertRight = 323, DeleteRow = 324, DeleteColumn = 325, DeleteTable = 326, MergeCells = 327, SplitCells = 328, DeleteCells = 329, UpdateTable = 422, SaveTableToSource = 423, LinkTable = 424, UnlinkTable = 425, TableSelect = 426, SelectCell = 427, SelectColumn = 428, SelectRow = 429, SelectTable = 430, BordersTop = 431, BordersBottom = 432, BordersLeft = 433, BordersRight = 434, TableProperties = 340, TableBorders = 341,
+	InsertRight = 323, DeleteRow = 324, DeleteColumn = 325, DeleteTable = 326, MergeCells = 327, SplitCells = 328, DeleteCells = 329, UpdateTable = 422, SaveTableToSource = 423, LinkTable = 424, UnlinkTable = 425, TableSelect = 426, SelectCell = 427, SelectColumn = 428, SelectRow = 429, SelectTable = 430, BordersTop = 431, BordersBottom = 432, BordersLeft = 433, BordersRight = 434, ShowMarks = 435,TableProperties = 340, TableBorders = 341,
 	BordersAll = 342, BordersOutside = 343, BordersInside = 344, BordersNone = 345, TableShading = 346, LineNumbers = 350,
 	LineNumbersNone = 351, LineNumbersContinuous = 352, LineNumbersEachPage = 353, SuppressLineNumbers = 354, LineNumberOptions = 355,
 }
@@ -717,7 +717,7 @@ static class PrettyHtml
 class WriterForm : Form
 {
 	public const string AppName = "AhkWord";
-	public const int Iteration = 96;    // (the About box; make_version.ps1)
+	public const int Iteration = 97;    // (the About box; make_version.ps1)
 	public readonly WriterEditBox Editor = new() { Dock = DockStyle.Fill, Font = new Font("Segoe UI", 11f), BorderStyle = BorderStyle.None };
 	public string? FileName { get; private set; }
 	public bool AutoLevelStyles = true;
@@ -912,6 +912,7 @@ class WriterForm : Form
 		// (iteration 78) the ruler above the page, outside what scrolls down; it follows the page sideways and the zoom
 		ruler.Height = LogicalToDeviceUnits(22);
 		ruler.Visible = Settings.ShowRuler;
+		Editor.ShowMarks = Settings.ShowMarks;    // (iteration 97)
 		sourceSplit.Panel2.Controls.Add(ruler);    // (added after the page, so docked before it)
 		Editor.Painted += () => FollowRuler();
 		pagePanel.LocationChanged += (s, e) => FollowRuler();
@@ -1186,6 +1187,8 @@ class WriterForm : Form
 			SetStatus(count == 0 ? T("status.noTypedNumbers", "No typed list numbers found (paragraphs that start with \"1.\", \"a)\", \"(i)\", \"•\" ... and a tab or space, two or more in a row).")
 				: TN("status.becameListItems", "{0} paragraph became list items.", "{0} paragraphs became list items.", count));
 		}, Keys.None, M("ConvertTypedNumbers"));
+		// (iteration 97) Show/Hide ¶: the formatting marks, as Word's Ctrl+Shift+8 (Ctrl+*)
+		Toggle(RibbonCommand.ShowMarks, () => api.FormattingMarks = !Settings.ShowMarks, Keys.Control | Keys.Shift | Keys.D8);
 		Button(RibbonCommand.IndentParagraph, () => Editor.Indent(), Keys.Control | Keys.M, M("Indent"));
 		Button(RibbonCommand.OutdentParagraph, () => Editor.Outdent(), Keys.Control | Keys.Shift | Keys.M, M("Outdent"));
 
@@ -4627,6 +4630,13 @@ class WriterForm : Form
 
 	readonly RulerView ruler = new();
 
+	// (iteration 97) Show/Hide ¶ (WriterEditBox.ShowMarks)
+	internal void SetFormattingMarks(bool on) {
+		Settings.ShowMarks = on;
+		Editor.ShowMarks = on;
+		UpdateUi();
+	}
+
 	internal void SetRulerVisible(bool visible) {
 		Settings.ShowRuler = visible;
 		ruler.Visible = visible && !PagesShown;
@@ -5503,6 +5513,7 @@ class WriterForm : Form
 			(RibbonCommand.LineSpacing200, "2"), (RibbonCommand.LineSpacing250, "2.5"), (RibbonCommand.LineSpacing300, "3") })
 			Push(toggleButtons[id], "BooleanValue", spacing == value, v => toggleButtons[id].BooleanValue = v);
 		Push(toggleButtons[RibbonCommand.FormatPainter], "BooleanValue", painting != Painting.Off, v => toggleButtons[RibbonCommand.FormatPainter].BooleanValue = v);
+		Push(toggleButtons[RibbonCommand.ShowMarks], "BooleanValue", Settings.ShowMarks, v => toggleButtons[RibbonCommand.ShowMarks].BooleanValue = v);
 		// (page 1's top margin, the page view's space before the first paragraph, isn't the paragraph's)
 		float before = LineSpacing.SpaceOf(range, true);
 		if (pageGaps.Applied) before -= pageGaps.ExtraAt(range.Start);    // (a page's first paragraph: the gap isn't its own space)
@@ -8882,6 +8893,52 @@ public class EditorApi
 		doc.Selection2.SetRange(start, start + before.Length);
 	}
 
+	/// Joins the paragraphs the selection touches into one, keeping the last one's paragraph mark (its paragraph
+	/// formatting and style) and every character's formatting: text copied from a PDF, with a paragraph for every printed
+	/// line, becomes running text again. A space goes where two lines meet without one (none after a hyphen); empty
+	/// paragraphs in between go. One undo step; the joined text is selected. False, and nothing changed: the selection
+	/// is within one paragraph, or touches a table. (iteration 97, as dAHKxodus's Doc.JoinParagraphs)
+	public bool JoinParagraphs() {
+		const char RowStart = '￹', RowEnd = '￻', CellEnd = '\u0007';
+		var doc = ed.TextDocument;
+		var selection = SelectionRange();
+		int start = selection.Start, end = selection.End;
+		// (a selection that ends at a paragraph's start, as a triple-click or Shift+Down leaves it: not that paragraph)
+		var first = doc.Range2(start, start);
+		first.Expand(tomConstants.tomParagraph);
+		var last = doc.Range2(Math.Max(start, end - 1), Math.Max(start, end - 1));
+		last.Expand(tomConstants.tomParagraph);
+		int from = first.Start, to = last.End;
+		string text = doc.Range2(from, to).Text ?? "";
+		if (text.IndexOfAny(new[] { RowStart, RowEnd, CellEnd }) >= 0) return false;
+		var hidden = HiddenMask(from, from + text.Length);
+		// the paragraph marks to take out: all but the last paragraph's own (hidden ones stay: AhkWord's markers' own)
+		var marks = new List<int>();
+		for (int i = 0; i < text.Length - 1; i++)
+			if (text[i] == '\r' && !hidden[i]) marks.Add(from + i);
+		if (marks.Count == 0) return false;
+		string At(int position) => position < 0 ? "" : doc.Range2(position, position + 1).Text ?? "";
+		// (RichEdit gives a joined paragraph the first one's formatting; Word, and dAHKxodus, the last mark's)
+		var lastFormat = doc.Range2(to - 1, to - 1).Para.Duplicate;
+		doc.BeginEditCollection();
+		try {
+			// (from the last: the places before each stay where they were; what follows a mark is read as it is by then)
+			int removed = 0;
+			foreach (int mark in Enumerable.Reverse(marks)) {
+				string before = mark > from ? At(mark - 1) : "", after = At(mark + 1);
+				bool space = before.Length == 1 && !char.IsWhiteSpace(before[0]) && before[0] is not ('-' or '­' or '‐')
+					&& after.Length == 1 && !char.IsWhiteSpace(after[0]);
+				doc.Range2(mark, mark + 1).Text = space ? " " : "";
+				if (!space) removed++;
+			}
+			doc.Range2(from, from).Para = lastFormat;
+			doc.Selection2.SetRange(from, to - removed);
+		} finally {
+			doc.EndEditCollection();
+		}
+		return true;
+	}
+
 	// The text from start, now as it is, made as it should be: the characters that differ, one by one (each keeps its
 	// formatting). skipHidden: hidden text left as it is (the cross-references', tables of contents' and footnotes'
 	// markers, a footnote's note: a marker in another case is no marker, as Change Case made "[[xreF:_TOC1]]")
@@ -9860,6 +9917,14 @@ public class EditorApi
 		}
 	}
 
+	/// Whether the formatting marks (Home > Paragraph > Show/Hide ¶, Ctrl+Shift+8) are shown: ¶ at each paragraph's end, a
+	/// dot for each space, an arrow for each tab, ↵ for each line break, ¤ at table cells' and rows' ends. Shown only,
+	/// never printed or saved. Remembered.
+	public bool FormattingMarks {
+		get => form.Settings.ShowMarks;
+		set => form.SetFormattingMarks(value);
+	}
+
 	/// Whether the ruler (View > Show > Ruler) is shown. Remembered.
 	public bool RulerVisible {
 		get => form.Settings.ShowRuler;
@@ -10650,6 +10715,7 @@ public sealed class Settings
 	public bool ShowFooter { get; set; } = true;
 	public bool ShowOutline { get; set; } = true;
 	public bool ShowRuler { get; set; }    // View > Show > Ruler (iteration 78)
+	public bool ShowMarks { get; set; }    // Home > Paragraph > Show/Hide ¶ (iteration 97)
 	public string SourceView { get; set; } = "None";    // View > Document View: None (rich text), Markdown or Html
 	public bool SideBySide { get; set; }
 	public int SourceSplit { get; set; } = 50;    // side by side: the source's share of the width, in percent
@@ -12747,6 +12813,7 @@ sealed class WriterEditBox : RichEditBox
 	/// What is drawn over the text: the page view's gaps (or the page breaks), the printed pages' boundaries.
 	public void DrawDrawings(Graphics g) {
 		DrawLeaders(g);
+		DrawMarks(g);
 		if (Gaps is { Applied: true }) DrawGaps(g);
 		else DrawPageBreaks(g);
 		DrawSectionMarks(g);
@@ -12786,6 +12853,118 @@ sealed class WriterEditBox : RichEditBox
 			places.Add(new ParagraphFrames.Place(frames[i], rect, above, below));
 		}
 		return places;
+	}
+
+	/// (iteration 97) Show/Hide ¶: the formatting marks drawn over the text in view (RichEdit has none of its own), as
+	/// Word draws them: ¶ at a paragraph's end, a raised dot in a space (a small ring in a no-break space), an arrow in a
+	/// tab, ↵ at a line break, ¤ at a table cell's and a row's end. Hidden text (AhkWord's own markers among it) has
+	/// none. On the screen only: printing and saving never see them.
+	public bool ShowMarks {
+		get => showMarks;
+		set { if (showMarks == value) return; showMarks = value; if (IsHandleCreated) Invalidate(); }
+	}
+	bool showMarks;
+
+	/// The marks the last paint drew: each one (· ° → ↵ ¶ ¤) and the character it stands for (tests).
+	public readonly List<(char Mark, int At)> MarksDrawn = new();
+
+	void DrawMarks(Graphics g) {
+		MarksDrawn.Clear();
+		if (!showMarks || !IsHandleCreated) return;
+		const int Flags = 0x20 | 24 | 0x100 | 0x200;    // tomStart | TA_BASELINE | tomClientCoord | tomAllowOffClient
+		const char RowStart = '￹', RowEnd = '￻', CellEnd = '\u0007';
+		var doc = TextDocument;
+		ITextRange2? run = null, at = null;
+		var fonts = new Dictionary<(string, float), Font>();
+		try {
+			int storyEnd = doc.Range2(0, 0).StoryLength;
+			int first = Math.Max(0, GetCharIndexFromPosition(new Point(0, 0)) - 1);
+			int last = GetCharIndexFromPosition(new Point(Math.Max(0, ClientSize.Width - 1), Math.Max(0, ClientSize.Height - 1)));
+			int end = Math.Min(storyEnd, last + 200);    // (the bottom line's rest, and its paragraph mark)
+			if (end <= first) return;
+			string text = doc.Range2(first, end).Text ?? "";
+			end = first + text.Length;
+			float ppp = PixelsPerPoint, bottom = ClientSize.Height;
+			var color = Color.FromArgb((ForeColor.R * 2 + BackColor.R) / 3, (ForeColor.G * 2 + BackColor.G) / 3, (ForeColor.B * 2 + BackColor.B) / 3);
+			using var pen = new Pen(color, Math.Max(1f, ppp * 0.6f));
+			using var brush = new SolidBrush(color);
+			var smoothing = g.SmoothingMode;
+			var hint = g.TextRenderingHint;
+			g.SmoothingMode = SmoothingMode.AntiAlias;
+			g.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;    // (grey edges: ClearType's colour fringes showed on ¶)
+			run = doc.Range2(first, first);
+			at = doc.Range2(first, first);
+			(float X, float Y)? Point(int cp) {
+				try { at!.SetRange(cp, cp); at.GetPoint(Flags, out int x, out int y); return (x, y); }
+				catch (Exception ex) when (ex is COMException or ArgumentException) { return null; }
+			}
+			for (int pos = first; pos < end;) {
+				// a run of one character format: hidden or not, its size and font
+				run.SetRange(pos, pos);
+				run.MoveEnd(13, 1);    // (tomCharFormat: to where the formatting changes)
+				int runEnd = Math.Max(pos + 1, Math.Min(end, run.End));
+				var font = run.Font;
+				bool hidden = font.Hidden == tomConstants.tomTrue;
+				float size = Math.Max(1f, font.Size) * ppp;    // (pixels)
+				string name = font.Name ?? "Segoe UI";
+				for (int i = pos; i < runEnd && !hidden; i++) {
+					char c = text[i - first];
+					if (c is not (' ' or ' ' or '\t' or '\r' or '\v' or CellEnd)) continue;
+					if (Point(i) is not { } p || p.Y < -size || p.Y > bottom + size) continue;
+					float middle = p.Y - size * 0.3f;    // (about the middle of a lower-case letter)
+					switch (c) {
+						case ' ' or ' ' or '\t': {
+							// (to the next character's start, on the same line; else as wide as a space would be)
+							float right = Point(i + 1) is { } q && Math.Abs(q.Y - p.Y) <= 2 && q.X > p.X ? q.X : p.X + size * (c == '\t' ? 1f : 0.28f);
+							float width = right - p.X, centre = p.X + width / 2;
+							MarksDrawn.Add((c == ' ' ? '·' : c == '\t' ? '→' : '°', i));
+							if (c == ' ') { float d = Math.Max(1.5f, size * 0.11f); g.FillEllipse(brush, centre - d / 2, middle - d / 2, d, d); }
+							else if (c == ' ') { float d = Math.Max(3f, size * 0.22f); g.DrawEllipse(pen, centre - d / 2, middle - d / 2, d, d); }
+							else {
+								float length = Math.Max(4f, Math.Min(width - 2, size * 0.7f)), head = Math.Max(2f, length * 0.3f);
+								float x1 = centre - length / 2, x2 = centre + length / 2;
+								g.DrawLine(pen, x1, middle, x2, middle);
+								g.DrawLines(pen, new[] { new PointF(x2 - head, middle - head), new PointF(x2, middle), new PointF(x2 - head, middle + head) });
+							}
+							break;
+						}
+						case '\v': {
+							// ↵: down from the top, then back left to an arrow head
+							MarksDrawn.Add(('↵', i));
+							float h = size * 0.45f, w = size * 0.5f, x = p.X + size * 0.1f, head = Math.Max(2f, w * 0.3f);
+							g.DrawLines(pen, new[] { new PointF(x + w, middle - h / 2), new PointF(x + w, middle + h / 4), new PointF(x, middle + h / 4) });
+							g.DrawLines(pen, new[] { new PointF(x + head, middle + h / 4 - head), new PointF(x, middle + h / 4), new PointF(x + head, middle + h / 4 + head) });
+							break;
+						}
+						default: {
+							// ¶ at a paragraph's end; ¤ at a cell's end and a row's (a row's start has none: it's the table's own)
+							char before = i > first ? text[i - first - 1] : '\0';
+							if (c == '\r' && before == RowStart) break;
+							string mark = c == CellEnd || before == RowEnd ? "¤" : "¶";
+							MarksDrawn.Add((mark[0], i));
+							if (!fonts.TryGetValue((name, size), out var markFont)) {
+								try { markFont = new Font(name, size, GraphicsUnit.Pixel); } catch (ArgumentException) { markFont = new Font("Segoe UI", size, GraphicsUnit.Pixel); }
+								fonts[(name, size)] = markFont;
+							}
+							var family = markFont.FontFamily;
+							float ascent = size * family.GetCellAscent(markFont.Style) / family.GetEmHeight(markFont.Style);
+							g.DrawString(mark, markFont, brush, p.X, p.Y - ascent, StringFormat.GenericTypographic);
+							break;
+						}
+					}
+				}
+				pos = runEnd;
+			}
+			g.SmoothingMode = smoothing;
+			g.TextRenderingHint = hint;
+		}
+		catch (Exception ex) when (ex is COMException or ArgumentException or InvalidCastException) { }
+		finally {
+			foreach (var f in fonts.Values) f.Dispose();
+			// (the TOM ranges let go of now: RichEdit keeps every range it has given out up to date, TomRelease)
+			if (run != null) Marshal.ReleaseComObject(run);
+			if (at != null) Marshal.ReleaseComObject(at);
+		}
 	}
 
 	/// Iteration 52: the tables of contents' leaders, drawn here: RichEdit draws a tab's leader in its advanced layout

@@ -5,7 +5,7 @@ Los comandos de AhkWord están en una cinta de opciones, la que trae Windows (co
 | Pestaña | Grupos |
 |---|---|
 | **Archivo** (menú) | Nuevo, Nuevo desde plantilla, Página de inicio, Abrir, Abrir en una ventana nueva, Nueva ventana, Guardar, Guardar como, Cerrar (Ctrl+W), Imprimir (con Vista previa de impresión y Configurar página), Exportar (PDF, Word, OpenDocument), Salir, y los documentos recientes |
-| **Inicio** | Portapapeles (con [Copiar formato](formatting.md#format-painter)); Fuente; Texto (mayúsculas y minúsculas, estilo de subrayado, el cuadro de diálogo Fuente); Párrafo (listas, niveles, Sin numeración, alineación, Interlineado, Opciones de lista, el cuadro de diálogo Párrafo); Estilos; Edición (buscar, reemplazar, seleccionar todo) |
+| **Inicio** | Portapapeles (con [Copiar formato](formatting.md#format-painter)); Fuente; Texto (mayúsculas y minúsculas, estilo de subrayado, el cuadro de diálogo Fuente); Párrafo (listas, niveles, Sin numeración, [Mostrar todo ¶](formatting.md#formatting-marks), alineación, Interlineado, Opciones de lista, el cuadro de diálogo Párrafo); Estilos; Edición (buscar, reemplazar, seleccionar todo) |
 | **Insertar** | Salto de página, Tabla de contenido, Tabla, Imagen, Miniatura vinculada, Línea horizontal, Vínculo, Referencia cruzada, Nota a pie, Actualizar (F9), Fecha y hora, Insertar desde plantilla, Rellenar campos, Fragmentos |
 | **Disposición** | Configurar página, Encabezado y pie, Números de línea, Vista previa de impresión, Exportar como PDF |
 | **Revisar** | Siguiente error ortográfico, Agregar al diccionario, Revisar la ortografía mientras se escribe; Idioma (English o Español, desde el próximo inicio) |
@@ -42,6 +42,7 @@ Presione ++alt++ para ver las KeyTips (las letras de las pestañas siguen en ing
 | ++ctrl+"Espacio"++ | Borrar formato |
 | ++ctrl+"Mayús"+n++ | lista numerada |
 | ++ctrl+"Mayús"+g++ | numeración legal |
+| ++ctrl+"Mayús"+8++ | mostrar u ocultar las marcas de formato (¶) |
 | ++tab++, ++"Mayús"+tab++ | elementos de lista y párrafos numerados un nivel hacia dentro o hacia fuera; celda de tabla siguiente y anterior |
 | ++ctrl+"Entrar"++ | salto de página |
 | ++"Mayús"+"Entrar"++ | salto de línea |

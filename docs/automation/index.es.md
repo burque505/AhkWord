@@ -49,6 +49,7 @@ Con varias ventanas de AhkWord abiertas, un script habla con la que se usó por 
 Las macros de ejemplo tienen nombres en inglés (son los nombres de sus archivos):
 
 - **Clean up pasted text** (limpiar texto pegado): une las líneas cortadas en medio de las frases, ordena los espacios y convierte las comillas y los guiones en tipográficos.
+- **Join Selected Lines** (unir las líneas seleccionadas): une en uno los párrafos que toca la selección, conservando su formato: el texto copiado de un PDF, con un párrafo por cada línea impresa, vuelve a ser texto corrido.
 - **My signature** (mi firma): inserta su nombre, cargo, teléfono y correo electrónico (se piden una vez y luego se recuerdan).
 - **Collect from anywhere** (recoger desde cualquier sitio): seleccione texto en cualquier programa y presione Win+Mayús+C para agregarlo, con su procedencia y la hora, al final del documento.
 - **PDF on save** (PDF al guardar): cada vez que se guarda, se crea también un PDF junto al documento. Es una macro del evento Saved: ejecútela desde Herramientas > Macros, o con una tecla rápida de Teclas rápidas de macros, para activarla o desactivarla (pregunta antes de ocupar el lugar de otra macro de Saved).

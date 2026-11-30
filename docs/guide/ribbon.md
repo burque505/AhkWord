@@ -5,7 +5,7 @@ AhkWord's commands are on a ribbon, the one built into Windows (as in Paint and 
 | Tab | Groups |
 |---|---|
 | **File** (menu) | New, New from Template, Start Page, Open, Open in New Window, New Window, Save, Save As, Close (Ctrl+W), Print (with Print Preview and Page Setup), Export (PDF, Word, OpenDocument), Exit, and the recent documents |
-| **Home** | Clipboard (with [Format Painter](formatting.md#format-painter)); Font; Text (change case, underline style, the Font dialog); Paragraph (lists, levels, No numbering, alignment, Line Spacing, List Options, the Paragraph dialog); Styles; Editing (find, replace, select all) |
+| **Home** | Clipboard (with [Format Painter](formatting.md#format-painter)); Font; Text (change case, underline style, the Font dialog); Paragraph (lists, levels, No numbering, [Show/Hide ¶](formatting.md#formatting-marks), alignment, Line Spacing, List Options, the Paragraph dialog); Styles; Editing (find, replace, select all) |
 | **Insert** | Page Break, Table of Contents, Table, Picture, Linked Thumbnail, Horizontal Line, Link, Cross-reference, Footnote, Update (F9), Date & Time, Insert from Template, Fill In Fields, Snippets |
 | **Layout** | Page Setup, Header & Footer, Line Numbers, Print Preview, Export as PDF |
 | **Review** | Next Spelling Error, Add to Dictionary, Check spelling as you type; Language (English or Español, from the next start) |
@@ -43,6 +43,7 @@ Press ++alt++ to see the KeyTips: ++h++ Home, ++n++ Insert, ++p++ Layout, ++r++ 
 | ++ctrl+shift+n++ | numbered list |
 | ++ctrl+shift+g++ | legal numbering |
 | ++tab++, ++shift+tab++ | list items and numbered paragraphs a level in or out; next and previous table cell |
+| ++ctrl+shift+8++ | show or hide the formatting marks (¶) |
 | ++ctrl+enter++ | page break |
 | ++shift+enter++ | line break |
 | ++ctrl+k++ | link |

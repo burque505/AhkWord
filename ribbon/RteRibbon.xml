@@ -984,6 +984,20 @@
         <Image Source="icons/paragraphsettings_32.bmp" MinDPI="192" />
       </Command.SmallImages>
     </Command>
+    <Command Name="cmdShowMarks" Id="435" LabelTitle="Show/Hide ¶" Keytip="8" TooltipTitle="Show/Hide ¶ (Ctrl+Shift+8)" TooltipDescription="Show paragraph marks and other formatting marks: spaces, tabs, line breaks, the ends of table cells. They are shown only: they are never printed or saved.">
+      <Command.LargeImages>
+        <Image Source="icons/showmarks_32.bmp" MinDPI="96" />
+        <Image Source="icons/showmarks_40.bmp" MinDPI="120" />
+        <Image Source="icons/showmarks_48.bmp" MinDPI="144" />
+        <Image Source="icons/showmarks_64.bmp" MinDPI="192" />
+      </Command.LargeImages>
+      <Command.SmallImages>
+        <Image Source="icons/showmarks_16.bmp" MinDPI="96" />
+        <Image Source="icons/showmarks_20.bmp" MinDPI="120" />
+        <Image Source="icons/showmarks_24.bmp" MinDPI="144" />
+        <Image Source="icons/showmarks_32.bmp" MinDPI="192" />
+      </Command.SmallImages>
+    </Command>
     <Command Name="cmdSpaceBefore" Id="368" LabelTitle="Add Space &amp;Before Paragraph" Keytip="B" TooltipDescription="12 points before the selected paragraphs (checked: they have space before; click to remove it)." />
     <Command Name="cmdSpaceAfter" Id="369" LabelTitle="Add Space &amp;After Paragraph" Keytip="A" TooltipDescription="12 points after the selected paragraphs (checked: they have space after; click to remove it)." />
     <Command Name="cmdListOptions" Id="259" LabelTitle="List Options" Keytip="LO" TooltipTitle="List options" TooltipDescription="List styles, list levels (the numbering style of each level), restarting and continuing numbering.">
@@ -2598,6 +2612,7 @@
                 <ControlNameDefinition Name="legal" />
                 <ControlNameDefinition Name="outdent" />
                 <ControlNameDefinition Name="indent" />
+                <ControlNameDefinition Name="showmarks" />
                 <ControlNameDefinition Name="left" />
                 <ControlNameDefinition Name="center" />
                 <ControlNameDefinition Name="right" />
@@ -2616,6 +2631,9 @@
                   <ControlGroup>
                     <ControlSizeDefinition ControlName="outdent" IsLabelVisible="false" />
                     <ControlSizeDefinition ControlName="indent" IsLabelVisible="false" />
+                  </ControlGroup>
+                  <ControlGroup>
+                    <ControlSizeDefinition ControlName="showmarks" IsLabelVisible="false" />
                   </ControlGroup>
                 </Row>
                 <Row>
@@ -2645,6 +2663,9 @@
                     <ControlSizeDefinition ControlName="outdent" IsLabelVisible="false" />
                     <ControlSizeDefinition ControlName="indent" IsLabelVisible="false" />
                   </ControlGroup>
+                  <ControlGroup>
+                    <ControlSizeDefinition ControlName="showmarks" IsLabelVisible="false" />
+                  </ControlGroup>
                 </Row>
                 <Row>
                   <ControlGroup>
@@ -2672,6 +2693,9 @@
                   <ControlGroup>
                     <ControlSizeDefinition ControlName="outdent" IsLabelVisible="false" />
                     <ControlSizeDefinition ControlName="indent" IsLabelVisible="false" />
+                  </ControlGroup>
+                  <ControlGroup>
+                    <ControlSizeDefinition ControlName="showmarks" IsLabelVisible="false" />
                   </ControlGroup>
                 </Row>
                 <Row>
@@ -2717,6 +2741,7 @@
             <ToggleButton CommandName="cmdLegal" />
             <Button CommandName="cmdOutdent" />
             <Button CommandName="cmdIndent" />
+            <ToggleButton CommandName="cmdShowMarks" />
             <ToggleButton CommandName="cmdAlignLeft" />
             <ToggleButton CommandName="cmdAlignCenter" />
             <ToggleButton CommandName="cmdAlignRight" />

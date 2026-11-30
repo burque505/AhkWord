@@ -111,6 +111,7 @@ public static class DocxodusReader
 	}
 
 	static XElement ToHtml(string docx, string folder, string title, string generalCss) {
+		OfficeConverters.LoadSkia();    // (iteration 97: the warm-up too, before SkiaSharp is first used)
 		string copy = Path.Combine(folder, "docxodus-" + Path.GetFileName(docx));
 		File.Copy(docx, copy, true);
 		MarkPageBreaks(copy);

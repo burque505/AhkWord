@@ -1543,6 +1543,16 @@ Rte.InsertText(text)
 
 Inserts text at the caret, replacing the selection; the caret ends up after the new text.
 
+### JoinParagraphs
+
+```autohotkey
+Rte.JoinParagraphs()
+```
+
+returns: 1/0
+
+Joins the paragraphs the selection touches into one, keeping the last one's paragraph mark (its paragraph formatting and style) and every character's formatting: text copied from a PDF, with a paragraph for every printed line, becomes running text again. A space goes where two lines meet without one (none after a hyphen); empty paragraphs in between go. One undo step; the joined text is selected. False, and nothing changed: the selection is within one paragraph, or touches a table. (iteration 97, as dAHKxodus's Doc.JoinParagraphs)
+
 ### PastePlainText
 
 ```autohotkey
@@ -2107,6 +2117,17 @@ Rte.Suggestions(word)
 Spelling suggestions for a word, one per line.
 
 ## Outline
+
+### FormattingMarks
+
+```autohotkey
+value := Rte.FormattingMarks
+Rte.FormattingMarks := value
+```
+
+1/0
+
+Whether the formatting marks (Home &gt; Paragraph &gt; Show/Hide ¶, Ctrl+Shift+8) are shown: ¶ at each paragraph's end, a dot for each space, an arrow for each tab, ↵ for each line break, ¤ at table cells' and rows' ends. Shown only, never printed or saved. Remembered.
 
 ### GoToHeading
 

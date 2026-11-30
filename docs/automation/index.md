@@ -47,6 +47,7 @@ With several AhkWord windows open, a script talks to the one used last. A macro 
 ### The example macros
 
 - **Clean up pasted text:** joins lines broken in the middle of sentences, tidies spaces, and makes quotes and dashes typographic.
+- **Join Selected Lines:** joins the paragraphs the selection touches into one, keeping their formatting: text copied from a PDF, a paragraph for every printed line, becomes running text again.
 - **My signature:** inserts your name, title, phone and e-mail (asked for once, then remembered).
 - **Collect from anywhere:** select text in any program and press Win+Shift+C to add it, with its source and time, to the end of the document.
 - **PDF on save:** each save also makes a PDF beside the document. It is a Saved hook: run it from Tools > Macros, or with a hotkey from Macro Hotkeys, to switch it on or off (it asks before taking the place of another Saved hook).
